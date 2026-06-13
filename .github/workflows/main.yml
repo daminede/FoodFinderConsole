@@ -27,6 +27,12 @@ jobs:
 
     - name: Run tests
       run: dotnet test FoodFinderConsole.slnx --no-build --configuration Release --verbosity normal
+      
+    - name: Static Code Analysis
+      run: |
+            dotnet tool install --global dotnet-sonarscanner 2>/dev/null || true
+            dotnet build FoodFinderConsole.slnx --configuration Release /p:TreatWarningsAsErrors=false /p:RunAnalyzers=true
+            echo "Static analysis complet!"
 
     - name: Deploy - publish app
       run: |
