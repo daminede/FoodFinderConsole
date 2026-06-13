@@ -28,10 +28,8 @@ jobs:
     - name: Run tests
       run: dotnet test FoodFinderConsole.slnx --no-build --configuration Release --verbosity normal
 
-    - name: Deploy - copy files
+    - name: Deploy - publish app
       run: |
-        mkdir -p ./deploy
-        find . -path "*/FoodFinderConsole/bin/Release/*" -name "*.dll" | head -5
-        cp -r ./FoodFinderConsole/FoodFinderConsole/bin/Release/net8.0/* ./deploy/
-        echo "Deploy complet! Fisiere in ./deploy"
+        dotnet publish FoodFinderConsole/FoodFinderConsole.csproj --configuration Release --output ./deploy
+        echo "Deploy complet! Fisiere in ./deploy:"
         ls ./deploy
