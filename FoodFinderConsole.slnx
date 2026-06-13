@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FoodFinderConsole.Tests/FoodFinderConsole.Tests.csproj" />
+  <Project Path="FoodFinderConsole/FoodFinderConsole.csproj" />
+</Solution>
