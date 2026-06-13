@@ -31,6 +31,7 @@ jobs:
     - name: Deploy - copy files
       run: |
         mkdir -p ./deploy
-        cp -r ./FoodFinderConsole/bin/Release/net8.0/* ./deploy/
+        find . -path "*/FoodFinderConsole/bin/Release/*" -name "*.dll" | head -5
+        cp -r ./FoodFinderConsole/FoodFinderConsole/bin/Release/net8.0/* ./deploy/
         echo "Deploy complet! Fisiere in ./deploy"
         ls ./deploy
