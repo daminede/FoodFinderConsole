@@ -1,0 +1,36 @@
+name: CI - FoodFinderConsole
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Restore dependencies
+      run: dotnet restore FoodFinderConsole.slnx
+
+    - name: Build
+      run: dotnet build FoodFinderConsole.slnx --no-restore --configuration Release
+
+    - name: Run tests
+      run: dotnet test FoodFinderConsole.slnx --no-build --configuration Release --verbosity normal
+
+    - name: Deploy - copy files
+      run: |
+        mkdir -p ./deploy
+        cp -r ./FoodFinderConsole/bin/Release/net8.0/* ./deploy/
+        echo "Deploy complet! Fisiere in ./deploy"
+        ls ./deploy
